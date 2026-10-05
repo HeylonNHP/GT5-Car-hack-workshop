@@ -75,6 +75,25 @@ namespace GT5_Car_hack_workshop.Performance
                 // No spec at all degrades to the empty sheet.
             }
 
+            // The 'Horsepower multiplier': the save's own byte at the record offset +1,
+            // the field the main window's "Horsepower multiplier" box writes. The game
+            // appears to read it as a torque/power multiplier, but the exact factor is an
+            // unconfirmed hypothesis: a value/4 factor only fits this car's torque ratio
+            // by a coincidence of magnitude (the torque ratio is 63.13x), while the ratio
+            // seen on power is larger (70.9x) because the game's peak rpm also moves.
+            // 0 is stock. Read straight from the save (bounds-checked) so the sheet can
+            // explain why the game's stored figures and this panel's computed curve
+            // disagree.
+            try
+            {
+                if (moff + 1 >= 0 && moff + 1 < save.Length)
+                    model = model with { HackMultiplierByte = save[moff + 1] };
+            }
+            catch (Exception)
+            {
+                // The multiplier stays 0 when unreadable.
+            }
+
             try
             {
                 var chs = ByteUtils.BytesToUshort(save[moff - 217], save[moff - 216]);
