@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="using:GT5_Car_hack_workshop"
+        xmlns:perf="using:GT5_Car_hack_workshop.Performance"
         mc:Ignorable="d"
         d:DesignWidth="1200" d:DesignHeight="680"
         x:Class="GT5_Car_hack_workshop.MainWindow"
@@ -311,6 +312,10 @@
                     <TabItem Header="Page 1">
                         <ScrollViewer>
                             <StackPanel Spacing="6" Margin="3">
+                                <!-- Live Set-Up sheet: the game-styled car spec card sits above the
+                                     page's existing first row and recomputes as parts/limiter change. -->
+                                <perf:CarSpecPanel x:Name="SpecPanel" Height="360" HorizontalAlignment="Stretch"/>
+
                                 <!-- Current Car Label -->
                                 <TextBlock x:Name="Label7" Text="??Car??" FontStyle="Italic"/>
 
@@ -470,7 +475,7 @@
                                             <TextBox Grid.Row="0" Grid.Column="3" x:Name="BrakeBalanceRearTextBox" Width="70" Height="20" ToolTip.Tip="Accepts 0 to 255. The game's default is 5."/>
 
                                             <TextBlock Grid.Row="1" Grid.Column="0" Text="Power limiter" Foreground="{DynamicResource DecimalFieldBrush}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="PowerLimiterTextBox" Width="70" Height="20" HorizontalAlignment="Left" ToolTip.Tip="Accepts 0 to 65535. Stored as percent x 10, so 1000 is 100%."/>
+                                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="PowerLimiterTextBox" Width="70" Height="20" HorizontalAlignment="Left" TextChanged="PowerLimiterTextBox_TextChanged" ToolTip.Tip="Accepts 0 to 65535. Stored as percent x 10, so 1000 is 100%."/>
                                         </Grid>
                                     </StackPanel>
                                 </Border>

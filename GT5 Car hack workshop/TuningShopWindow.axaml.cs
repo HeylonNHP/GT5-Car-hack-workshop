@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using GT5_Car_hack_workshop.Models;
+using GT5_Car_hack_workshop.Performance;
 using GT5_Car_hack_workshop.Services;
 
 namespace GT5_Car_hack_workshop
@@ -80,6 +81,7 @@ namespace GT5_Car_hack_workshop
             _mainForm = _formManager?.MainForm;
 
             PopulateSourceCars();
+            RefreshSpecPanel();
 
             var save = _mainForm?.Gt5Save;
             if (save is null || save.Length == 0)
@@ -280,6 +282,7 @@ namespace GT5_Car_hack_workshop
             // Put the freshly written parts into the main window's drop-downs straight away.
             _mainForm!.RefreshPartSelections();
             RefreshPartList();
+            RefreshSpecPanel();
 
             var message = $"Installed {installed} part(s); set {bitsSet} ownership bit(s); cleared {flagsCleared} leftover flag(s). "
                           + "Remember to save to write the changes to disk.";
@@ -287,6 +290,27 @@ namespace GT5_Car_hack_workshop
                 message += $" {failed} part(s) could not be installed ({firstError}).";
 
             SetStatus(message, isError: failed > 0);
+        }
+
+        /// <summary>
+        /// Pushes the current car's Set-Up sheet into the panel, from the same in-memory save
+        /// (reached through the main window) that the installs mutate.
+        /// </summary>
+        private void RefreshSpecPanel()
+        {
+            if (SpecPanel is null) return;
+
+            var save = _mainForm?.Gt5Save;
+            var moff = _mainForm?.Moff ?? 0;
+            var carName = PartCatalogueStore.FindCar(_mainForm?.CurrentCarId ?? 0)?.Name ?? "";
+            try
+            {
+                SpecPanel.Update(CarSpecBuilder.BuildModel(save, moff, carName));
+            }
+            catch (Exception)
+            {
+                SpecPanel.Update(null);
+            }
         }
 
         private void CloseButton_Click(object? sender, RoutedEventArgs e) => Close();

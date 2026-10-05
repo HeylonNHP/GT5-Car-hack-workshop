@@ -8,7 +8,9 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using GT5_Car_hack_workshop.Models;
+using GT5_Car_hack_workshop.Performance;
 using GT5_Car_hack_workshop.Services;
 using MsBox.Avalonia;
 using MsBox.Avalonia.Enums;
@@ -29,6 +31,9 @@ namespace GT5_Car_hack_workshop
         // The last code each part drop-down stood for, so that a box a platform clears on losing
         // focus cannot blank a save (HexStringToUshort throws on empty input).
         private readonly Dictionary<AutoCompleteBox, ushort> _lastPartCodes = new();
+
+        // Coalesces a burst of part/limiter edits into a single Set-Up sheet recompute.
+        private bool _specRefreshQueued;
 
         public byte[] Gt5Save;
         public int Moff;
@@ -272,6 +277,9 @@ namespace GT5_Car_hack_workshop
             TextBox5.Text = (100.0 - torqueValue).ToString(CultureInfo.InvariantCulture);
         }
 
+        private void PowerLimiterTextBox_TextChanged(object sender, TextChangedEventArgs e)
+            => QueueSpecRefresh();
+
         private async System.Threading.Tasks.Task ProcessData()
         {
             PsnNameTextBox.Text = "";
@@ -377,6 +385,8 @@ namespace GT5_Car_hack_workshop
             BrakeBalanceRearTextBox.Text = Gt5Save[Moff + 12].ToString();
             var powerLimiter = ByteUtils.ConvertBytesToUnsignedInt(new[] { Gt5Save[Moff + 19], Gt5Save[Moff + 20] });
             PowerLimiterTextBox.Text = powerLimiter.ToString();
+
+            QueueSpecRefresh();
 
             // Turbo/Exhaust/Weight are set by LoadPartsFromSave() via their parts-database drop-downs.
         }
@@ -782,6 +792,7 @@ namespace GT5_Car_hack_workshop
                 if (e.Property != AutoCompleteBox.TextProperty) return;
                 RememberPartCode(box, category);
                 hexLabel.Text = DescribePartField(box, category);
+                QueueSpecRefresh();
             };
 
             // A box whose text matches no item can be cleared when it loses focus. A blank box aborts
@@ -984,6 +995,38 @@ namespace GT5_Car_hack_workshop
         {
             if (Gt5Save == null || Gt5Save.Length == 0) return;
             LoadPartsFromSave();
+            QueueSpecRefresh();
+        }
+
+        /// <summary>
+        /// Marks the Set-Up sheet dirty and schedules one recompute on the dispatcher, so a burst of
+        /// keystrokes or a batch of part edits collapses into a single rebuild (no timers, no polling).
+        /// </summary>
+        private void QueueSpecRefresh()
+        {
+            if (_specRefreshQueued) return;
+            _specRefreshQueued = true;
+            Dispatcher.UIThread.Post(
+                () =>
+                {
+                    _specRefreshQueued = false;
+                    RefreshSpecPanel();
+                },
+                DispatcherPriority.Background);
+        }
+
+        /// <summary>Rebuilds the Set-Up sheet from the in-memory save and pushes it to the panel.</summary>
+        private void RefreshSpecPanel()
+        {
+            if (SpecPanel is null) return;
+            try
+            {
+                SpecPanel.Update(CarSpecBuilder.BuildModel(Gt5Save, Moff, _CarName ?? ""));
+            }
+            catch (Exception)
+            {
+                SpecPanel.Update(null);
+            }
         }
 
         /// <summary>

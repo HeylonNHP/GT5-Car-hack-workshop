@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:models="using:GT5_Car_hack_workshop.Models"
+        xmlns:perf="using:GT5_Car_hack_workshop.Performance"
         x:Class="GT5_Car_hack_workshop.TuningShopWindow"
         Title="Tuning Shop"
         Width="1000"
@@ -11,7 +12,7 @@
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
         Background="{DynamicResource WindowBackgroundBrush}">
-    <Grid Margin="14" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+    <Grid Margin="14" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto">
 
         <TextBlock Grid.Row="0"
                    TextWrapping="Wrap"
@@ -103,8 +104,15 @@
             </Grid>
         </Border>
 
+        <!-- The Set-Up sheet for the current car, reflecting what has just been installed. -->
+        <perf:CarSpecPanel Grid.Row="4"
+                           x:Name="SpecPanel"
+                           Height="340"
+                           Margin="0,12,0,0"
+                           HorizontalAlignment="Stretch"/>
+
         <!-- One line of status: what the list holds, or whatever just happened. -->
-        <TextBlock Grid.Row="4"
+        <TextBlock Grid.Row="5"
                    x:Name="StatusText"
                    TextWrapping="Wrap"
                    MaxLines="2"
@@ -113,7 +121,7 @@
                    VerticalAlignment="Center"
                    Text="Opening the parts catalogue..."/>
 
-        <Grid Grid.Row="5" ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0">
+        <Grid Grid.Row="6" ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0">
             <Button Grid.Column="0"
                     x:Name="InstallSelectedButton"
                     Content="Install selected"

@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="GT5_Car_hack_workshop.Performance.CarSpecPanel"
+             xmlns:local="using:GT5_Car_hack_workshop.Performance"
+             d:DesignWidth="330" d:DesignHeight="360" mc:Ignorable="d">
+    <!-- The game's Set-Up sheet: a dark card whose figures sit in yellow with grey
+         units, and whose torque/BHP graph occupies the lower half. -->
+    <Border x:Name="RootCard"
+            Background="#1B1F24"
+            BorderBrush="#3A3F46" BorderThickness="1" CornerRadius="2"
+            Padding="10,8,10,8">
+        <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="Set-Up sheet" FontWeight="Bold" Foreground="#E8ECF1"/>
+                    <TextBlock x:Name="CarLabel" FontStyle="Italic" Foreground="#9AA3AC" FontSize="11"/>
+                </StackPanel>
+                <Border Grid.Column="1" x:Name="EstimateTag" Background="#3A3620" CornerRadius="2"
+                        Padding="6,1" VerticalAlignment="Center">
+                    <TextBlock Text="estimate" Foreground="#FFD24D" FontSize="10"/>
+                </Border>
+            </Grid>
+
+            <!-- Max. Power -->
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                <TextBlock Text="· Max. Power" Foreground="#C8CDD4" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="3">
+                        <TextBlock x:Name="PowerValueText" Text="—" Foreground="#FFE14D" FontWeight="Bold" FontSize="16" HorizontalAlignment="Right"/>
+                        <TextBlock Text="BHP" Foreground="#9AA3AC" VerticalAlignment="Bottom" FontSize="11"/>
+                    </StackPanel>
+                    <TextBlock x:Name="PowerDetailText" HorizontalAlignment="Right" Foreground="#8A939C" FontSize="10" TextAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Weight -->
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                <TextBlock Text="· Weight" Foreground="#C8CDD4" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="3">
+                        <TextBlock x:Name="WeightValueText" Text="—" Foreground="#FFE14D" FontWeight="Bold" FontSize="16" HorizontalAlignment="Right"/>
+                        <TextBlock Text="kg" Foreground="#9AA3AC" VerticalAlignment="Bottom" FontSize="11"/>
+                    </StackPanel>
+                    <TextBlock x:Name="WeightDetailText" HorizontalAlignment="Right" Foreground="#8A939C" FontSize="10" TextAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Peak torque -->
+            <Grid ColumnDefinitions="Auto,*">
+                <TextBlock Text="· Peak torque" Foreground="#C8CDD4" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="3">
+                    <TextBlock x:Name="TorqueValueText" Text="—" Foreground="#FFE14D" FontWeight="Bold" FontSize="16" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="TorqueUnitText" Text="kgfm @ — rpm" Foreground="#9AA3AC" VerticalAlignment="Bottom" FontSize="11"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Tyres -->
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,2,0,0">
+                <TextBlock Text="· Tyres" Foreground="#C8CDD4" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Foreground="#C8CDD4" FontSize="12">
+                        <Run Text="Front : "/><Run x:Name="TyreFrontText" Foreground="#FFE14D" FontWeight="Bold"/>
+                    </TextBlock>
+                    <TextBlock Foreground="#C8CDD4" FontSize="12">
+                        <Run Text="Rear  : "/><Run x:Name="TyreRearText" Foreground="#FFE14D" FontWeight="Bold"/>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+
+            <!-- The two-curve plot, drawn once per data change -->
+            <local:SpecCurveGraph
+                                  x:Name="CurveGraph" Height="170" Margin="0,6,0,2"/>
+
+            <TextBlock x:Name="NoteText" TextWrapping="Wrap" Foreground="#7B848D" FontSize="10"/>
+        </StackPanel>
+    </Border>
+</UserControl>
