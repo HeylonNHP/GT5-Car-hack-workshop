@@ -223,12 +223,16 @@ namespace GT5_Car_hack_workshop.Performance
 
         private static string NoteLine(bool curveIsEstimate, bool massIsEstimate, List<string> notes)
         {
-            var lead = curveIsEstimate
-                ? "Estimate: fitted parts modify the torque curve (the game's own boost physics is not on these tables)."
-                : massIsEstimate
-                    ? "Curb mass approximated; engine curve unreadable."
-                    : "Exact: the engine's stock curve; no fitted part carried torque modifiers.";
-            return notes.Count == 0 ? lead : lead + " [" + string.Join("; ", notes) + "]";
+            // No per-part diagnostics here: they used to be appended in brackets and ran to a
+            // dozen wrapped lines, which buried the figures. The panel's estimate tag carries
+            // the caveat, and the detail was only ever useful when debugging the decoders.
+            if (curveIsEstimate)
+                return massIsEstimate
+                    ? "Estimate: fitted parts change the torque curve, and the game's per-part values are not in the game data. Mass is approximate as well."
+                    : "Estimate: fitted parts change the torque curve; the game's per-part values are not in the game data.";
+            return massIsEstimate
+                ? "Estimate: mass approximated - the game's per-part values are not in the game data."
+                : "Exact: the engine's own curve; no fitted part changed it.";
         }
 
         /// <summary>The curve under construction: the stock points plus a parallel

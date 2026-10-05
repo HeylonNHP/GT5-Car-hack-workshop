@@ -314,7 +314,7 @@
                             <StackPanel Spacing="6" Margin="3">
                                 <!-- Live Set-Up sheet: the game-styled car spec card sits above the
                                      page's existing first row and recomputes as parts/limiter change. -->
-                                <perf:CarSpecPanel x:Name="SpecPanel" Height="360" HorizontalAlignment="Stretch"/>
+                                <perf:CarSpecPanel x:Name="SpecPanel" HorizontalAlignment="Stretch"/>
 
                                 <!-- Current Car Label -->
                                 <TextBlock x:Name="Label7" Text="??Car??" FontStyle="Italic"/>

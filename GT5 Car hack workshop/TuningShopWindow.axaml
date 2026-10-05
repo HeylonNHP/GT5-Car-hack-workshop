@@ -107,7 +107,6 @@
         <!-- The Set-Up sheet for the current car, reflecting what has just been installed. -->
         <perf:CarSpecPanel Grid.Row="4"
                            x:Name="SpecPanel"
-                           Height="340"
                            Margin="0,12,0,0"
                            HorizontalAlignment="Stretch"/>
 

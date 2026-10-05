@@ -52,7 +52,7 @@ namespace GT5_Car_hack_workshop.Performance
                 CurveGraph.Curve = curve;
                 GraphCaptionText.IsVisible = true;
                 GraphCaptionText.Text =
-                    "Curve: computed parts-only preview (before the multiplier) - not the game's figure.";
+                    "Curve: computed parts-only preview, before the multiplier.";
             }
             else
             {
@@ -108,13 +108,9 @@ namespace GT5_Car_hack_workshop.Performance
             if (hack != 0)
             {
                 MultiplierText.IsVisible = true;
-                var factor = hack / 4.0;
                 MultiplierText.Text =
-                    $"Hack multiplier is set (value {hack}): it likely scales the game's torque and power, "
-                    + $"but the factor is an unconfirmed hypothesis - {hack}/4 = {factor.ToString("0.##", CultureInfo.InvariantCulture)}x "
-                    + "only happens to fit this car's torque ratio by a coincidence of magnitude, and the ratio seen on "
-                    + "power is larger because the game's peak rpm also moves. This panel's computed curve does not include "
-                    + "the multiplier, so the game's real figures are far higher.";
+                    $"Hack multiplier set ({hack}). The game's figures above include it; the curve below does not, "
+                    + "so the real torque and power are far higher than the preview.";
             }
             else
             {
@@ -143,8 +139,8 @@ namespace GT5_Car_hack_workshop.Performance
                 TorqueValueText.Text = curve.PeakTorqueKgm.ToString("0.0", CultureInfo.InvariantCulture);
                 TorqueUnitText.Text = $"kgfm @ {(int)curve.PeakTorqueRpm} rpm";
                 TorqueDetailText.Text = hack != 0
-                    ? "parts-only (computed, not the game's) - the game's real torque will be much higher with the multiplier set"
-                    : "parts-only (computed, never the game's stored figure)";
+                    ? "parts-only (computed) - the game's is higher with the multiplier"
+                    : "parts-only (computed)";
             }
             else
             {
